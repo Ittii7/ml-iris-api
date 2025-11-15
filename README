@@ -1,0 +1,23 @@
+# Iris Classifier API（FastAPI）
+
+**課題**  
+小さな**API（外部公開の機能窓口）**で、学習済みモデルの**推論**までを一貫実装し、選考で「実務の最小単位」を示す。
+
+**仮説**  
+- 最小でも「学習→保存→読込→推論→テスト→CI」まで通せば、再現性と品質を証明できる。  
+- FastAPI と scikit-learn なら、保守性と学習コストのバランスが良い。
+
+**実装**  
+- `scripts/train.py` : アイリスを学習（`artifacts/iris.joblib`）  
+- `app/main.py` : `POST /predict` で `{sepal_*, petal_*}` を受け取り、`{"species": "..."}`
+- `tests/` : FastAPI TestClientでAPIテスト
+- 依存: FastAPI, scikit-learn, numpy, pytest
+
+**結果**  
+- 学習時間 < 数秒、`pytest -q` 全件成功、`/docs` で操作可能  
+- 入力例 `5.1, 3.5, 1.4, 0.2` → `setosa`
+
+**次に直す点**  
+- 入力値の**スキーマ（型定義）**に範囲バリデーション強化  
+- **ETL（取り出す→変形→保存）**パイプラインや**CI（自動テスト）**の拡充  
+- Docker 化（本番配備を想定）、説明用ダッシュボード追加
